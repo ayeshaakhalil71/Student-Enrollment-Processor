@@ -27,6 +27,11 @@ Import this JSON file into n8n to explore the workflow.
 - Working with JSON data
 - Using conditional logic
 - Building automation workflows
+- ---
+
+## Workflow Screenshot
+
+![Student Enrollment Processor Workflow](workflow-screenshot.png)
 
 ## Author
 Ayesha Khalil
