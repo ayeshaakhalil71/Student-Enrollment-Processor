@@ -1,0 +1,279 @@
+{
+  "name": "Student Enrollment Processor",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "78afc182-1a7e-463e-af2e-1dd49a5f551e",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3853880f-2902-4376-80ed-b6e43b3be1e7",
+              "name": "",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "659db12a-02f5-47ef-a419-e7aaadcc4003",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "cc241389-0b76-43ae-b558-93ecc9a740e4",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d0d9228b-1912-4d30-b5c3-efbae2974446",
+              "name": "student name",
+              "value": "Ayesha",
+              "type": "string"
+            },
+            {
+              "id": "2902cdd5-4e09-445a-af4f-c67b1442ce9a",
+              "name": "student ID",
+              "value": "ag7104",
+              "type": "string"
+            },
+            {
+              "id": "8b98bbc2-0a5c-4fb1-ae64-e52647d26839",
+              "name": "program",
+              "value": "BS CS",
+              "type": "string"
+            },
+            {
+              "id": "0d1976e6-d2d7-4a73-9674-cccdd04111ff",
+              "name": "fee paid ",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "48c4b987-dc18-47c6-bdc2-0a8db16943c7",
+              "name": "document submitted ",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "d04119b4-0815-4b7c-9722-9e8cfd872416",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "e9fab5b7-e251-4467-a746-e354e89121f6",
+              "leftValue": "={{ $json['fee paid '] }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "e954cce3-0e68-463b-8a56-3fcd25d45e59",
+              "leftValue": "={{ $json['document submitted '] }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "e4a5bf8c-a4b7-4255-997d-f586d27c804b",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9ccac1c2-28ba-4832-91d9-e7d74be138fe",
+              "name": "enrollment_status",
+              "value": "approved",
+              "type": "string"
+            },
+            {
+              "id": "348b528e-f405-4e6a-904a-672651364fc2",
+              "name": "message",
+              "value": "your enrollment is approved!",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        -96
+      ],
+      "id": "608cea39-4de4-4916-88f0-ab9b2c476503",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f767e017-dc59-42be-b776-5a49424c9745",
+              "name": "enrollment_status",
+              "value": "pending",
+              "type": "string"
+            },
+            {
+              "id": "ae8ad4f3-db47-4db0-ac97-6bd81ebbd162",
+              "name": "message",
+              "value": "please submit your fee and required documents!",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        96
+      ],
+      "id": "6acbbbfa-0a85-45be-9e3f-e3dba68bc35b",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        144,
+        144
+      ],
+      "id": "401d9a9b-8d99-4512-b03c-f7974a3f7b33",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0068b9e9-7641-4e36-b28e-e1507ac6a22e",
+  "meta": {
+    "instanceId": "5c272aa4069f0adf0029283cf539f2223cbd7c6368eb2a132c0656158fb04f86"
+  },
+  "nodeGroups": [],
+  "id": "iYMd7tdHaqpSLrLo",
+  "tags": []
+}
